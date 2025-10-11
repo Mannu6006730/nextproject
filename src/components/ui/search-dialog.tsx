@@ -88,7 +88,7 @@ export const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
                   onClick={() => handleProductClick(product.sku)}
                 >
                   <img
-                    src={product.images.thumbnail}
+                    src={product.image.thumbnail}
                     alt={product.name}
                     className="w-12 h-12 rounded-md object-cover"
                   />
@@ -96,8 +96,8 @@ export const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
                     <p className="font-medium truncate">{product.name}</p>
                     <div className="flex items-center gap-2 mt-1">
                       <Badge variant="secondary" className="text-xs">
-                        {product.currency.symbol}{product.minPrice}
-                        {product.minPrice !== product.maxPrice && ` - ${product.currency.symbol}${product.maxPrice}`}
+                        {/* {product.currency.symbol}{product.minPrice}
+                        {product.minPrice !== product.maxPrice && ` - ${product.currency.symbol}${product.maxPrice}`} */}
                       </Badge>
                       <span className="text-xs text-muted-foreground">#{product.sku}</span>
                     </div>

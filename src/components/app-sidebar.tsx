@@ -30,7 +30,6 @@ const menuItems = [
   { title: "Contact Us", url: "/contact", icon: MessageCircle },
   { title: "Buy One Get One", url: "/bogo", icon: Gift },
   { title: "FAQ", url: "/faq", icon: FileQuestion },
-  { title: "Blog", url: "/blog", icon: BookOpen },
 ];
 
 export function AppSidebar() {

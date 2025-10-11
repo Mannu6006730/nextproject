@@ -184,28 +184,28 @@ const ProductDetails = () => {
         </Button>
 
         <div className="grid lg:grid-cols-2 gap-12">
-          {/* Product Image & Info */}
-          <div className="space-y-6">
-            <Card className="overflow-hidden border-0 bg-gradient-card shadow-card-hover">
-              <CardContent className="p-0">
-                <div className="relative aspect-[4/3]">
-                  <img
-                    src={product.image.base}
-                    alt={product.name}
-                    className="h-full w-full object-cover"
-                  />
-                  {product.image.small && (
-                    <div className="absolute top-4 right-4 h-12 w-12 rounded-lg bg-white/90 p-2">
-                      <img
-                        src={product.image.small}
-                        alt="Brand"
-                        className="h-full w-full object-contain"
-                      />
-                    </div>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
+  {/* Product Image & Info */}
+  <div className="space-y-6">
+    <Card className="overflow-hidden border-0 bg-gradient-card shadow-card-hover">
+      <CardContent className="p-0">
+        <div className="relative aspect-[4/3] flex items-center justify-center bg-white">
+          <img
+            src={product.image.base}
+            alt={product.name}
+            className="max-w-full max-h-full object-contain"
+          />
+          {product.image.small && (
+            <div className="absolute top-4 right-4 h-12 w-12 rounded-lg bg-white/90 p-2">
+              <img
+                src={product.image.small}
+                alt="Brand"
+                className="h-full w-full object-contain"
+              />
+            </div>
+          )}
+        </div>
+      </CardContent>
+    </Card>
 
             {/* Features */}
             <div className="grid grid-cols-3 gap-4">

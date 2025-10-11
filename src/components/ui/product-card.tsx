@@ -27,13 +27,14 @@ export const ProductCard = ({
   currency,
   images,
   brandLogo,
-  className
+  className,
 }: ProductCardProps) => {
   const navigate = useNavigate();
-  
-  const priceRange = minPrice === maxPrice 
-    ? `${currency.symbol}${minPrice}` 
-    : `${currency.symbol}${minPrice} - ${currency.symbol}${maxPrice}`;
+
+  const priceRange =
+    minPrice === maxPrice
+      ? `${currency.symbol}${minPrice}`
+      : `${currency.symbol}${minPrice} - ${currency.symbol}${maxPrice}`;
 
   const handleViewProduct = () => {
     navigate(`/product/${sku}`);
@@ -45,21 +46,24 @@ export const ProductCard = ({
   };
 
   return (
-    <Card className={cn(
-      "group overflow-hidden border-0 bg-gradient-card shadow-card-hover transition-all duration-300 hover:shadow-gift-hover hover:-translate-y-1 cursor-pointer",
-      className
-    )}
-    onClick={handleViewProduct}>
+    <Card
+      className={cn(
+        "group overflow-hidden border-0 bg-gradient-card shadow-card-hover transition-all duration-300 hover:shadow-gift-hover hover:-translate-y-1 cursor-pointer",
+        className
+      )}
+      onClick={handleViewProduct}
+    >
       <CardContent className="p-0">
-        {/* Product Image */}
-        <div className="relative aspect-[4/3] overflow-hidden">
+        {/* ✅ Product Image Section */}
+        <div className="relative w-full h-[220px] flex items-center justify-center bg-white overflow-hidden">
           <img
             src={images.base || images.thumbnail}
             alt={name}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            className="max-h-full w-auto object-contain transition-transform duration-300 group-hover:scale-105"
           />
+
           {brandLogo && (
-            <div className="absolute top-3 right-3 h-8 w-8 rounded-lg bg-white/90 p-1">
+            <div className="absolute top-2 right-2 h-6 w-6 rounded bg-white/90 p-1">
               <img
                 src={brandLogo}
                 alt="Brand"
@@ -75,26 +79,29 @@ export const ProductCard = ({
           <h3 className="font-semibold text-sm text-foreground line-clamp-2 mb-2">
             {name}
           </h3>
-          
+
           <div className="flex items-center justify-between mb-3">
-            <Badge variant="secondary" className="bg-gift-primary/10 text-gift-primary border-0">
+            <Badge
+              variant="secondary"
+              className="bg-gift-primary/10 text-gift-primary border-0"
+            >
               {priceRange}
             </Badge>
             <span className="text-xs text-muted-foreground">#{sku}</span>
           </div>
 
           <div className="flex gap-2">
-            <Button 
+            <Button
               variant="outline"
-              size="sm" 
+              size="sm"
               className="flex-1"
               onClick={handleViewProduct}
             >
               <Eye className="mr-2 h-4 w-4" />
               View
             </Button>
-            <Button 
-              size="sm" 
+            <Button
+              size="sm"
               className="flex-1 bg-gradient-primary hover:bg-gradient-primary hover:opacity-90 transition-all duration-300"
               onClick={handleBuyNow}
             >
